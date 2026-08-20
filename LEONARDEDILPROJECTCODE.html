@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINT.com - Print Order Form</title>
+    <style>
+        /* --- Styles & CMYK Theme --- */
+        :root {
+            --primary-black: #111111;
+            --accent-magenta: #e4007c;
+            --accent-cyan: #00a1e0;
+            --accent-yellow: #fff200;
+            --bg-color: #f0f2f5;
+            --box-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--box-bg);
+            max-width: 850px;
+            width: 100%;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+        }
+
+        h2, h3 { color: var(--primary-black); }
+        h2 { text-align: center; margin-bottom: 25px; font-size: 1.6rem; }
+
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .form-section:last-of-type { border-bottom: none; }
+
+        .form-section h3 {
+            font-size: 1.1rem;
+            color: var(--accent-magenta);
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="tel"], input[type="file"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 5px rgba(0, 161, 224, 0.3);
+        }
+
+        .payment-box {
+            background-color: #f8fbff;
+            border-left: 5px solid var(--accent-cyan);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .payment-box p { margin: 5px 0; font-size: 0.95rem; }
+
+        .payment-details {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-black);
+            margin: 10px 0;
+        }
+
+        .btn {
+            background-color: var(--primary-black);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background-color: var(--accent-magenta); }
+        .btn-logout { background-color: #666; margin-top: 20px; }
+        .btn-logout:hover { background-color: var(--primary-black); }
+
+        .required { color: var(--accent-magenta); }
+
+        .toggle-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .toggle-link:hover { color: var(--accent-cyan); }
+
+        .table-responsive { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th { background-color: #f4f4f4; color: var(--primary-black); }
+        
+        .map-link {
+            color: var(--accent-cyan);
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .map-link:hover { text-decoration: underline; }
+
+        .hidden { display: none; }
+        .error-msg { color: red; text-align: center; margin-bottom: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="Image1.png" alt="PRINT.com Logo">
+        </div>
+
+        <!-- CUSTOMER VIEW -->
+        <div id="customer-view">
+            <h2>Print Order Form</h2>
+            <form id="orderForm">
+                <!-- Web3Forms Access Key -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <!-- Hidden input to send Location data in email -->
+                <input type="hidden" id="custLocation" name="Sender Location">
+                
+                <!-- Registration -->
+                <div class="form-section">
+                    <h3>1. Registration</h3>
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="custName" name="Full Name" required placeholder="Enter your full name">
+
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="custEmail" name="Email" required placeholder="Enter your email">
+
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="custPhone" name="Phone Number" required placeholder="09xxxxxxxxx">
+                </div>
+
+                <!-- Attachment -->
+                <div class="form-section">
+                    <h3>2. Attachments</h3>
+                    <label>Upload Documents / Pictures <span class="required">*</span></label>
+                    <input type="file" id="custFile" name="Attachment" required accept=".pdf,.doc,.docx,.jpg,.png,.jpeg" multiple>
+                </div>
+
+                <!-- Payment -->
+                <div class="form-section">
+                    <h3>3. Payment Information</h3>
+                    <div class="payment-box">
+                        <p>To process your order, please send your payment via <strong>GCash</strong> or <strong>Maya</strong>.</p>
+                        <div class="payment-details">
+                            Number: 09813511102<br>
+                            Account Name: LE****D E.
+                        </div>
+                        <p><small>Ensure payment is successful before entering your reference number below.</small></p>
+                    </div>
+                    <label>Transaction Reference Number <span class="required">*</span></label>
+                    <input type="text" id="custRef" name="Reference Number" required placeholder="Enter GCash/Maya Ref No.">
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn">Submit & Save Order</button>
+            </form>
+            <span class="toggle-link" onclick="toggleView('admin-login-view')">Admin Access</span>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="admin-login-view" class="hidden">
+            <h2>Admin Login</h2>
+            <p id="login-error" class="error-msg">Invalid username or password.</p>
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="adminUser" required placeholder="Enter username">
+
+                <label>Password</label>
+                <input type="password" id="adminPass" required placeholder="Enter password">
+
+                <button type="submit" class="btn">Log In</button>
+            </form>
+            <span class="toggle-link" onclick="toggleView('customer-view')">← Back to Order Form</span>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-dashboard-view" class="hidden">
+            <h2>Data Collection Dashboard</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>File Name(s)</th>
+                            <th>Ref Number</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data inserted dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn btn-logout" onclick="logoutAdmin()">Log Out</button>
+        </div>
+    </div>
+
+    <script>
+        let ordersData = [];
+
+        const customerView = document.getElementById('customer-view');
+        const adminLoginView = document.getElementById('admin-login-view');
+        const adminDashboardView = document.getElementById('admin-dashboard-view');
+
+        // Geolocation Check with Strict Enforcement
+        function getRequiredLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject('Geolocation is not supported by your browser.');
+                    return;
+                }
+                
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        resolve({
+                            lat: lat,
+                            lng: lng,
+                            text: `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+                        });
+                    },
+                    (error) => {
+                        if (error.code === error.PERMISSION_DENIED) {
+                            reject('Permission Denied. You MUST allow location access to submit and save your order.');
+                        } else {
+                            reject('Unable to retrieve location. Please make sure location services are enabled.');
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 10000 }
+                );
+            });
+        }
+        
+        // Handle Form Submission
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Requesting Location Access...';
+            submitBtn.disabled = true;
+
+            let locationData;
+
+            // Enforce location access on save
+            try {
+                locationData = await getRequiredLocation();
+            } catch (locationError) {
+                alert('ORDER DENIED: ' + locationError);
+                submitBtn.textContent = 'Submit & Save Order';
+                submitBtn.disabled = false;
+                return; // HALT SUBMISSION COMPLETELY
+            }
+
+            submitBtn.textContent = 'Saving Order...';
+
+            const locationString = `Lat: ${locationData.lat}, Lng: ${locationData.lng} (https://maps.google.com/?q=${locationData.lat},${locationData.lng})`;
+            document.getElementById('custLocation').value = locationString;
+
+            const form = this;
+            const formData = new FormData(form);
+
+            const fileInput = document.getElementById('custFile');
+            const fileNames = Array.from(fileInput.files).map(file => file.name).join(', ');
+
+            // Current Timestamp
+            const now = new Date();
+            const timestamp = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Save to local Admin Array
+                    ordersData.push({
+                        date: timestamp,
+                        name: document.getElementById('custName').value,
+                        email: document.getElementById('custEmail').value,
+                        phone: document.getElementById('custPhone').value,
+                        fileName: fileNames,
+                        refNum: document.getElementById('custRef').value,
+                        location: locationData
+                    });
+
+                    alert('Order submitted and saved successfully!');
+                    form.reset();
+                } else {
+                    alert('Submission error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Connection error. Please check your internet connection.');
+            } finally {
+                submitBtn.textContent = 'Submit & Save Order';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Admin Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            const errorMsg = document.getElementById('login-error');
+
+            if (user === 'PRINT.COM' && pass === 'P@SSW()RD') {
+                errorMsg.style.display = 'none';
+                this.reset();
+                toggleView('admin-dashboard-view');
+                populateTable();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        function toggleView(viewId) {
+            customerView.classList.add('hidden');
+            adminLoginView.classList.add('hidden');
+            adminDashboardView.classList.add('hidden');
+            
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        function logoutAdmin() {
+            toggleView('admin-login-view');
+        }
+
+        // Populate Admin Table
+        function populateTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            if (ordersData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 20px;">No orders received yet.</td></tr>';
+                return;
+            }
+
+            ordersData.forEach(order => {
+                const tr = document.createElement('tr');
+                const mapUrl = `https://maps.google.com/?q=${order.location.lat},${order.location.lng}`;
+                const locationCell = `<a href="${mapUrl}" target="_blank" class="map-link">📍 Map (${order.location.text})</a>`;
+
+                tr.innerHTML = `
+                    <td><small>${order.date}</small></td>
+                    <td>${order.name}</td>
+                    <td>${order.email}</td>
+                    <td>${order.phone}</td>
+                    <td>${order.fileName}</td>
+                    <td><strong>${order.refNum}</strong></td>
+                    <td>${locationCell}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>
